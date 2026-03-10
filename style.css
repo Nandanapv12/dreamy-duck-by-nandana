@@ -1,0 +1,220 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Mali', 'Fredoka', cursive;
+    background: linear-gradient(135deg, #e6e6fa 0%, #b0e0e6 40%, #ffc0cb 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite alternate;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+#space {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+}
+
+/* Layers */
+.parallax-layer {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 120%;
+    height: 120%;
+    pointer-events: none; /* Let clicks pass through to the duck */
+    transition: transform 0.1s ease-out;
+}
+
+/* Question Text */
+#question-text {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    color: #fff9c4;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    z-index: 10;
+    letter-spacing: 2px;
+    animation: floatText 4s ease-in-out infinite, fadeInText 3s ease-in forwards 2s;
+    pointer-events: none;
+    text-align: center;
+    width: 100%;
+}
+
+@keyframes floatText {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, -60%); }
+}
+
+@keyframes fadeInText {
+    0% { opacity: 0; filter: blur(10px); }
+    100% { opacity: 1; filter: blur(0); }
+}
+
+/* Duck Scene */
+#duck-scene {
+    z-index: 20;
+    pointer-events: auto; /* Allow duck clicks */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#duck-container {
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    /* Soft floating effect in antigravity */
+    animation: floatDuck 6s ease-in-out infinite, moveForward 15s linear infinite;
+    transform-origin: center;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Spinning class triggered by JS */
+.spin-action {
+    animation: spinGravity 2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+@keyframes spinGravity {
+    0% { transform: rotate(0deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes floatDuck {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    25% { transform: translateY(-15px) rotate(2deg); }
+    50% { transform: translateY(-30px) rotate(-1deg); }
+    75% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes moveForward {
+    0% { transform: scale(0.9); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(0.9); }
+}
+
+/* Duck SVG Inner Animations */
+.wing.back-wing {
+    transform-origin: 130px 105px;
+    animation: flapBack 2s ease-in-out infinite alternate;
+}
+
+.wing.front-wing {
+    transform-origin: 115px 115px;
+    animation: flapFront 1.8s ease-in-out infinite alternate;
+}
+
+.foot.back-foot {
+    transform-origin: 110px 130px;
+    animation: waddleBack 2.5s ease-in-out infinite alternate;
+}
+
+.foot.front-foot {
+    transform-origin: 95px 135px;
+    animation: waddleFront 2.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flapBack {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(20deg); }
+}
+
+@keyframes flapFront {
+    0% { transform: rotate(5deg); }
+    100% { transform: rotate(-15deg); }
+}
+
+@keyframes waddleBack {
+    0% { transform: rotate(-10deg) translateY(0); }
+    100% { transform: rotate(25deg) translateY(-10px); }
+}
+
+@keyframes waddleFront {
+    0% { transform: rotate(-15deg) translateY(-5px); }
+    100% { transform: rotate(20deg) translateY(5px); }
+}
+
+/* Generated Elements: Sparkles, Clouds, Petals, Hearts */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.sparkle {
+    background: #fff;
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff9c4;
+    animation: twinkle varies ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1.5); }
+}
+
+.cloud {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    filter: blur(8px);
+    animation: drift varies linear infinite;
+}
+
+.petal {
+    background: #fff;
+    border-radius: 50% 0 50% 50%;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    animation: fallSpin varies linear infinite;
+}
+
+@keyframes fallSpin {
+    0% { transform: translateY(-10vh) rotate(0deg) scale(var(--scale, 1)); }
+    100% { transform: translateY(110vh) rotate(360deg) scale(var(--scale, 1)); }
+}
+
+.heart {
+    background: #ff8a80;
+    transform: rotate(-45deg);
+    animation: floatUp varies ease-in infinite;
+}
+.heart:before, .heart:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8a80;
+    border-radius: 50%;
+}
+.heart:before { top: -50%; left: 0; }
+.heart:after { top: 0; left: 50%; }
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(-45deg) scale(var(--scale, 1)); opacity: 0; }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(15deg) scale(var(--scale, 1)); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    #question-text {
+        font-size: 2.2rem;
+    }
+    #duck-container {
+        width: 200px;
+        height: 200px;
+    }
+}

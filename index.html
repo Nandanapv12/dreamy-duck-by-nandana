@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Friend?</title>
+    <!-- Bubbly, cute handwritten fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mali:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="space">
+        <!-- Parallax layers -->
+        <div id="layer-clouds" class="parallax-layer" data-speed="0.1"></div>
+        <div id="layer-stars" class="parallax-layer" data-speed="0.2"></div>
+        <div id="layer-sparkles" class="parallax-layer" data-speed="0.4"></div>
+        <div id="layer-petals" class="parallax-layer" data-speed="0.6"></div>
+        
+        <!-- Main Question Text -->
+        <div id="question-text">Will you be my friend?</div>
+
+        <!-- Duck Container -->
+        <div id="duck-scene" class="parallax-layer" data-speed="0.8">
+            <div id="duck-container">
+                <svg id="cute-duck" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="duck-gradient" cx="30%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#fff59d" />
+                            <stop offset="60%" stop-color="#ffeb3b" />
+                            <stop offset="100%" stop-color="#fbc02d" />
+                        </radialGradient>
+                        <radialGradient id="cheek-gradient" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff8a80" stop-opacity="0.8" />
+                            <stop offset="100%" stop-color="#ff8a80" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    
+                    <!-- Back Foot -->
+                    <g class="foot back-foot">
+                        <path d="M100,160 Q110,180 125,175 Q135,175 125,160 Z" fill="#ffb74d" />
+                        <line x1="100" y1="160" x2="110" y2="130" stroke="#ffb74d" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <!-- Back Wing -->
+                    <g class="wing back-wing">
+                        <path d="M120,80 Q150,60 160,80 Q160,100 130,105 Z" fill="#fbc02d" />
+                    </g>
+                    
+                    <!-- Body -->
+                    <ellipse cx="100" cy="110" rx="45" ry="35" fill="url(#duck-gradient)" />
+                    <!-- Tail -->
+                    <path d="M55,110 Q40,90 45,110 Q50,130 65,125 Z" fill="url(#duck-gradient)" />
+                    
+                    <!-- Head -->
+                    <circle cx="120" cy="70" r="30" fill="url(#duck-gradient)" />
+                    <!-- Cheek -->
+                    <circle cx="130" cy="80" r="8" fill="url(#cheek-gradient)" />
+                    
+                    <!-- Eye -->
+                    <circle cx="135" cy="65" r="4" fill="#3e2723" />
+                    <circle cx="137" cy="63" r="1.5" fill="#ffffff" />
+                    
+                    <!-- Beak -->
+                    <path d="M145,70 Q165,65 160,75 Q155,85 142,78 Z" fill="#ffb74d" />
+                    
+                    <!-- Front Foot -->
+                    <g class="foot front-foot">
+                        <path d="M85,165 Q95,185 110,180 Q120,180 110,165 Z" fill="#ffa726" />
+                        <line x1="85" y1="165" x2="95" y2="135" stroke="#ffa726" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- Front Wing holding Daisy -->
+                    <g class="wing front-wing">
+                        <path d="M110,95 Q140,80 145,100 Q145,120 115,115 Z" fill="#ffeb3b" />
+                        <!-- Daisy Stem -->
+                        <path d="M135,105 Q150,130 145,150" fill="none" stroke="#81c784" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Daisy Petals -->
+                        <g class="daisy-flower" transform="translate(145, 150) scale(0.6)">
+                            <circle cx="0" cy="-10" r="6" fill="#ffffff" />
+                            <circle cx="8" cy="-6" r="6" fill="#ffffff" />
+                            <circle cx="8" cy="6" r="6" fill="#ffffff" />
+                            <circle cx="0" cy="10" r="6" fill="#ffffff" />
+                            <circle cx="-8" cy="6" r="6" fill="#ffffff" />
+                            <circle cx="-8" cy="-6" r="6" fill="#ffffff" />
+                            <circle cx="0" cy="0" r="5" fill="#ffca28" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
